@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<style>
+/* ----- Page Layout ----- */
+.saved-page {
+  background: #f9f6f6; /* subtle off-white background */
+  min-height: 85vh;
+  padding: 60px 15px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ----- Header ----- */
+.saved-header {
+  margin-bottom: 50px;
+}
+
+.saved-header h3 {
+  font-weight: 800;
+  color: #d32f2f;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 12px;
+}
+
+.saved-header h3::after {
+  content: "";
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff8f00, #ffb300);
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* ----- Cards ----- */
+.card {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease-in-out;
+  background: #fff;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ----- Product Image ----- */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card-img-top:hover {
+  transform: scale(1.05);
+}
+
+/* ----- Product Info ----- */
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* ----- Card Footer / Buttons ----- */
+.card-footer {
+  background: #fff;
+  border-top: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px;
+}
+
+.card-footer .btn {
+  flex: 1;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 8px 10px;
+  background: linear-gradient(90deg, #ffb300, #ff8f00);
+  color: #fff;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.card-footer .btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #ff8f00, #ffb300);
+  box-shadow: 0 6px 15px rgba(255,143,0,0.4);
+}
+
+/* ----- Remove Button ----- */
+.card-footer .btn-danger {
+  background: #d32f2f;
+}
+
+.card-footer .btn-danger:hover {
+  background: #b71c1c;
+  box-shadow: 0 6px 15px rgba(211, 47, 47,0.4);
+}
+
+/* ----- Empty State ----- */
+.empty-state {
+  background: #fff;
+  border-radius: 20px;
+  padding: 60px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.empty-state i {
+  font-size: 4rem;
+  color: #ff8f00;
+  margin-bottom: 20px;
+}
+
+.empty-state h5 {
+  font-weight: 700;
+  color: #d32f2f;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.empty-state .btn {
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 10px 25px;
+}
+
+/* ----- Responsive ----- */
+@media(max-width: 992px) {
+  .card-footer {
+    flex-direction: column;
+  }
+  .card-footer .btn {
+    width: 100%;
+  }
+}
+
+@media(max-width: 768px) {
+  .card-img-top {
+    height: 180px;
+  }
+}
+
+@media(max-width: 576px) {
+  .card-img-top {
+    height: 150px;
+  }
+  .saved-header h3::after {
+    width: 50px;
+  }
+}
+</style>
+
+<div class="saved-page">
+  <div class="container text-center saved-header">
+    <h3>❤️ Your Saved Supplements</h3>
+  </div>
+
+  {% if saved_supplements %}
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      {% for item in saved_supplements %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="card h-100">
+            <a href="{% url 'product_details' item.pid.id %}">
+              <img src="{{ item.pid.image.url }}" class="card-img-top" alt="{{ item.pid.name }}">
+            </a>
+            <div class="card-body text-start">
+              <h5 class="card-title">{{ item.pid.name }}</h5>
+              <p class="card-text">₹{{ item.pid.discount_price }}</p>
+            </div>
+            <div class="card-footer">
+              <a href="{% url 'product_details' item.pid.id %}" class="btn">View</a>
+              <a href="{% url 'remove_from_saved' item.pid.id %}" class="btn btn-danger">Remove</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% else %}
+  <div class="container text-center mt-5">
+    <div class="empty-state mx-auto col-md-6">
+      <i class="bi bi-heartbreak"></i>
+      <h5>No Saved Products Yet</h5>
+      <p>You haven’t saved any supplements yet. Browse our products and tap the ❤️ to save your favorites!</p>
+      <a href="{% url 'index' %}" class="btn btn-warning mt-3">Browse Supplements</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

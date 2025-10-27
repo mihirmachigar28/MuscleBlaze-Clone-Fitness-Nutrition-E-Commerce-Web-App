@@ -1,0 +1,227 @@
+{% load static %}
+{% include 'header.html' %}
+
+<style>
+/* ---------------- GENERAL ---------------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f9;
+  color: #222;
+}
+
+/* ---------------- HERO SECTION ---------------- */
+.contact-hero {
+  background: linear-gradient(90deg, #000, #1a1a1a);
+  color: #ffd700;
+  text-align: center;
+  padding: 80px 20px 60px;
+  border-bottom: 3px solid #ffd700;
+}
+.contact-hero h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+.contact-hero p {
+  color: #ddd;
+  max-width: 600px;
+  margin: 10px auto 0;
+}
+
+/* ---------------- CONTACT CARDS ---------------- */
+.contact-card {
+  background: #fff;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: none;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.contact-card .card-title {
+  color: #000;
+  font-weight: 700;
+}
+.contact-card a {
+  color: #ffcc00;
+  text-decoration: none;
+}
+.contact-card a:hover {
+  color: #b8860b;
+  text-decoration: underline;
+}
+
+/* ---------------- FORM SECTION ---------------- */
+.contact-form .card {
+  border-radius: 12px;
+  border: none;
+}
+.contact-form h4 {
+  color: #000;
+  font-weight: 700;
+}
+.contact-form .btn-warning {
+  background-color: #ffd700;
+  border: none;
+  color: #000;
+  font-weight: 600;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+.contact-form .btn-warning:hover {
+  background-color: #ffcc00;
+  transform: translateY(-2px);
+}
+
+/* ---------------- COMPANY INFO ---------------- */
+.company-info {
+  border-radius: 12px;
+  border: none;
+  background-color: #000;
+  color: #fff;
+}
+.company-info h4 {
+  color: #ffd700;
+  font-weight: 700;
+}
+.company-info a {
+  color: #ffd700;
+  text-decoration: none;
+}
+.company-info a:hover {
+  color: #ffcc00;
+}
+.company-info .btn-outline-warning {
+  border-color: #ffd700;
+  color: #ffd700;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.company-info .btn-outline-warning:hover {
+  background-color: #ffd700;
+  color: #000;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 992px) {
+  .contact-hero {
+    padding: 60px 15px 40px;
+  }
+  .contact-hero h2 {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+<!-- ---------------- HERO SECTION ---------------- -->
+<section class="contact-hero">
+  <h2>Get in Touch with <span style="color: #fff;">MuscleBlaze</span></h2>
+  <p>We’re here to support your fitness journey — from product help to partnerships. Reach out anytime!</p>
+</section>
+
+<div class="container py-5">
+
+  <!-- CONTACT CARDS -->
+  <div class="row g-4 mb-5">
+    <div class="col-lg-3 col-md-6">
+      <div class="card contact-card shadow-sm h-100 text-center p-3">
+        <div class="card-body">
+          <h5 class="card-title">Customer Service</h5>
+          <p>WhatsApp: <a href="tel:8087087224">80870 87224</a></p>
+          <p>Call: <a href="tel:+919129912991">+91-9129912991</a></p>
+          <p>Email: <a href="mailto:support@muscleblaze.com">support@muscleblaze.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card contact-card shadow-sm h-100 text-center p-3">
+        <div class="card-body">
+          <h5 class="card-title">Corporate Enquiry</h5>
+          <p>Contact: <strong>Corporate Executive</strong></p>
+          <p>Call: <a href="tel:8087087225">80870 87225</a></p>
+          <p>Email: <a href="mailto:corporate@muscleblaze.com">corporate@muscleblaze.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card contact-card shadow-sm h-100 text-center p-3">
+        <div class="card-body">
+          <h5 class="card-title">Services</h5>
+          <p>Regions: Mumbai & Pune</p>
+          <p>Call: <a href="tel:8087087226">80870 87226</a></p>
+          <p>Email: <a href="mailto:services@muscleblaze.com">services@muscleblaze.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card contact-card shadow-sm h-100 text-center p-3">
+        <div class="card-body">
+          <h5 class="card-title">Franchise Enquiry</h5>
+          <p>Contact: <strong>Mr. Mahir</strong></p>
+          <p>Call: <a href="tel:9967621816">99676 21816</a></p>
+          <p>Email: <a href="mailto:franchise@muscleblaze.com">franchise@muscleblaze.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM + COMPANY INFO -->
+  <div class="row g-5 align-items-start">
+
+    <!-- FORM -->
+    <div class="col-lg-6 contact-form">
+      <div class="card shadow-sm border-0 p-4">
+        <h4 class="mb-4">Send Us a Message</h4>
+        <form>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Name</label>
+            <input type="text" class="form-control" placeholder="Your Name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email *</label>
+            <input type="email" class="form-control" placeholder="Your Email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control" placeholder="Your Phone Number">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Message</label>
+            <textarea class="form-control" rows="4" placeholder="Write your message..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-warning w-100">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- COMPANY INFO -->
+    <div class="col-lg-6">
+      <div class="card company-info shadow-sm p-4">
+        <h4>MuscleBlaze Pvt. Ltd</h4>
+        <p><strong>Address:</strong><br>
+        03-111, Third Floor, WeWork Eleven West,<br>
+        Pancard Club Road, Baner, Mumbai 411045</p>
+
+        <p><strong>Telephone:</strong> <a href="tel:+919129912991">+91-9129912991</a></p>
+        <p><strong>Grievance Officer:</strong> Mahir Machigar<br>
+           <a href="mailto:mahir@muscleblaze.com">mahir@muscleblaze.com</a></p>
+
+        <h6 class="mt-4 text-warning fw-bold">Follow Us</h6>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a href="https://www.facebook.com/" class="btn btn-outline-warning btn-sm"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.twitter.com/" class="btn btn-outline-warning btn-sm"><i class="bi bi-twitter"></i></a>
+          <a href="https://www.instagram.com/" class="btn btn-outline-warning btn-sm"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.linkedin.com/" class="btn btn-outline-warning btn-sm"><i class="bi bi-linkedin"></i></a>
+          <a href="https://www.youtube.com/" class="btn btn-outline-warning btn-sm"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% include 'footer.html' %}

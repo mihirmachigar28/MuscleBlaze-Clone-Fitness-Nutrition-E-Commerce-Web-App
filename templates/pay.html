@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<style>
+  /* Full page background with gradient */
+  .payment-wrapper {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e0f7fa, #ffffff);
+    font-family: 'Poppins', sans-serif;
+    padding: 40px 15px;
+  }
+
+  /* Payment card with angled shadow effect */
+  .payment-card {
+    background: #fff;
+    padding: 50px 40px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  }
+
+  /* Floating decorative circle top-left */
+  .payment-card::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 120px;
+    height: 120px;
+    background: #00bcd4;
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  /* Floating decorative circle bottom-right */
+  .payment-card::after {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 140px;
+    height: 140px;
+    background: #2196f3;
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  /* Heading */
+  .payment-card h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #34495e;
+    font-weight: 700;
+    position: relative;
+  }
+  .payment-card h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(135deg, #00bcd4, #2196f3);
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Razorpay button styling */
+  #rzp-button1 {
+    background: linear-gradient(135deg, #00bcd4, #2196f3);
+    border: none;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 18px 70px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,188,212,0.4);
+    transition: all 0.3s ease;
+  }
+
+  #rzp-button1:hover {
+    background: linear-gradient(135deg, #2196f3, #00bcd4);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(0,188,212,0.6);
+  }
+
+  /* Info text above button */
+  .payment-card p {
+    font-size: 1rem;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 480px) {
+    .payment-card {
+      padding: 30px 20px;
+    }
+
+    #rzp-button1 {
+      font-size: 1rem;
+      padding: 15px 50px;
+      width: 100%;
+    }
+
+    .payment-card h2 {
+      font-size: 1.75rem;
+    }
+  }
+</style>
+
+<div class="payment-wrapper">
+  <div class="payment-card">
+    <h2>Secure Payment</h2>
+    <p>You're just one step away from completing your order. Pay securely using Razorpay.</p>
+    <button id="rzp-button1">Pay Now</button>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "rzp_test_RTGbk96sQcEcoy",
+    "amount": "{{data.amount}}",
+    "currency": "INR",
+    "name": "Acme Corp",
+    "description": "Test Transaction",
+    "image": "https://example.com/your_logo",
+    "order_id": "{{order_id}}",
+    "handler": function (response){
+        alert("Payment Successful! ID: " + response.razorpay_payment_id);
+    },
+    "prefill": {
+        "name": "Gaurav Kumar",
+        "email": "gaurav.kumar@example.com",
+        "contact": "9000090000"
+    },
+    "notes": {
+        "address": "Razorpay Corporate Office"
+    },
+    "theme": {
+        "color": "#00bcd4"
+    }
+};
+
+var rzp1 = new Razorpay(options);
+rzp1.on('payment.failed', function (response){
+    alert("Payment Failed: " + response.error.description);
+});
+
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+
+{% endblock main %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% load static %}
+{% load custom_filters %}
+
+{% block main %}
+<style>
+.orders-page {
+  background: #fff9f9;
+  min-height: 80vh;
+  padding: 50px 0;
+}
+
+.orders-header h3 {
+  font-weight: 700;
+  color: #d32f2f;
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.orders-header h3::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background-color: #ffb300;
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Order Card */
+.order-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  margin-bottom: 30px;
+}
+
+.order-id {
+  font-weight: 700;
+  color: #ff0000;
+  font-size: 1.1rem;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.order-item .details h5 {
+  font-weight: 600;
+  margin: 0;
+  color: #000;
+}
+
+.order-item .details p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.total {
+  font-weight: 700;
+  color: #2e7d32;
+  text-align: right;
+  margin-top: 15px;
+}
+
+/* Empty state */
+.empty-orders {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.empty-orders i {
+  font-size: 3rem;
+  color: #ffb300;
+  margin-bottom: 10px;
+}
+
+.empty-orders p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.btn-browse {
+  background: linear-gradient(90deg, #ffd700, #ffb300);
+  border: none;
+  color: #000;
+  padding: 10px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-browse:hover {
+  background: linear-gradient(90deg, #ffb300, #ffd700);
+  transform: translateY(-2px);
+}
+</style>
+
+<div class="orders-page">
+  <div class="container">
+    <div class="orders-header">
+      <h3>🛒 Your Orders</h3>
+    </div>
+
+    {% if grouped_orders %}
+      {% for oid, items in grouped_orders.items %}
+      <div class="order-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="order-id">Order ID: {{ oid }}</span>
+          <span class="text-muted">{{ items.0.uid.username|title }}</span>
+        </div>
+        {% for order in items %}
+          <div class="order-item">
+            <img src="{{ order.pid.image.url }}" alt="{{ order.pid.name }}">
+            <div class="details flex-grow-1">
+              <h5>{{ order.pid.name }}</h5>
+              <p>Quantity: {{ order.qty }}</p>
+              <p>Price: ₹{{ order.pid.discount_price }}</p>
+            </div>
+          </div>
+        {% endfor %}
+        <p class="total">
+          Total: ₹{{ items|sum:"pid.discount_price" }}
+        </p>
+      </div>
+      {% endfor %}
+    {% else %}
+    <div class="empty-orders">
+      <i class="bi bi-box"></i>
+      <h5>No Orders Found</h5>
+      <p>Looks like you haven’t placed any orders yet.</p>
+      <a href="{% url 'index' %}" class="btn btn-browse mt-3">Browse Products</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<style>
+/* Make cards uniform and hover effect */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-img-top {
+  height: 180px; /* uniform image height */
+  object-fit: cover;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #000000;
+}
+
+.card-text {
+  margin-bottom: 5px;
+}
+
+.card-footer {
+  background: none;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.card-footer .btn {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-footer .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Uniform stars for rating */
+.card-text span {
+  font-size: 1rem;
+}
+
+/* Hover shadow */
+.hover-shadow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2) !important;
+}
+
+/* Responsive adjustments */
+@media(max-width: 768px) {
+  .card-img-top {
+    height: 160px;
+  }
+}
+
+@media(max-width: 576px) {
+  .card-img-top {
+    height: 140px;
+  }
+}
+</style>
+
+<div class="container my-5">
+  <div class="row">
+
+    {% if search_query %}
+    <div class="alert alert-success d-flex align-items-center justify-content-between shadow-sm" role="alert">
+      <div><i class="bi bi-search me-2"></i><strong>Search Results:</strong> "{{ search_query }}"</div>
+      <span class="badge bg-success rounded-pill">{{ supplements|length }} found</span>
+    </div>
+    {% if supplements|length == 0 %}
+    <div class="alert alert-warning text-center mt-4 shadow-sm">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <strong>No supplements found</strong> matching "<em>{{ search_query }}</em>". Try a different keyword.
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% for i in supplements %}
+    <div class="col-md-3 mb-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4 hover-shadow">
+        <a href="./product_details/{{ i.id }}">
+          <img src="{{ i.image.url }}" class="card-img-top rounded-top-4" alt="{{ i.name }}">
+        </a>
+        <div class="card-body">
+          <h5 class="card-title">{{ i.name }}</h5>
+          <p class="card-text text-success fw-bold">₹{{ i.discount_price }}</p>
+          <p class="card-text text-muted"><del>₹{{ i.mrp }}</del></p>
+          <p class="card-text text-danger fw-semibold">{{ i.discount }}% OFF</p>
+          <p class="card-text">
+            <strong>Rating:</strong>
+            {% for star in "12345" %}
+              {% if forloop.counter <= i.rate %}
+                <span style="color: gold; font-size: 1.1rem;">&#9733;</span>
+              {% else %}
+                <span style="color: #ccc; font-size: 1.1rem;">&#9733;</span>
+              {% endif %}
+            {% endfor %}
+          </p>
+        </div>
+        <div class="card-footer bg-white border-top-0 pb-3">
+          <a href="./product_details/{{ i.id }}" class="btn btn-warning w-100 fw-bold shadow-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<style>
+.hover-shadow:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+}
+</style>
+{% endblock %}
